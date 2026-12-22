@@ -1,0 +1,888 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maruti Suzuki Custom Spec Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="90096ccb36864c8d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#858387',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DD2F2B',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B16',
+        'light-on-tertiary-container': '#88837C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F8',
+        'light-on-background': '#1C1B1C',
+        'light-surface': '#FDF8F8',
+        'light-surface-dim': '#DDD9D9',
+        'light-surface-bright': '#FDF8F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDED',
+        'light-surface-container-high': '#EBE7E7',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1C',
+        'light-surface-variant': '#E4E1E7',
+        'light-on-surface-variant': '#47464B',
+        'light-outline': '#77767B',
+        'light-outline-variant': '#C8C5CB',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#C8C5CA',
+        'dark-primary': '#C8C5CA',
+        'dark-on-primary': '#303033',
+        'dark-primary-container': '#18181B',
+        'dark-on-primary-container': '#828184',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#690005',
+        'dark-secondary-container': '#AE000E',
+        'dark-on-secondary-container': '#FFB8B0',
+        'dark-tertiary': '#CBC6BD',
+        'dark-on-tertiary': '#33302A',
+        'dark-tertiary-container': '#1A1813',
+        'dark-on-tertiary-container': '#85817A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353435',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#47464B',
+        'dark-on-surface-variant': '#C8C5CB',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#47464B',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#5F5E61',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-secondary selection:text-light-on-secondary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Swiss-Grid Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-block w-2.5 h-2.5 bg-light-secondary rounded-none" aria-hidden="true"></span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight text-light-on-surface uppercase">Maruti Suzuki</span>
+          </div>
+          <span class="hidden sm:inline-block h-4 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <span data-design-text-token="mono-sm" class="hidden sm:inline-block font-mono text-mono-sm text-light-on-surface-variant uppercase">NEXA Custom Spec</span>
+        </div>
+
+        <!-- Model Switcher Tabs -->
+        <nav aria-label="Vehicle model selector" class="hidden md:flex items-center gap-gutter-lg" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Maruti Suzuki India models" class="flex items-center gap-gutter-lg">
+            <button role="tab" type="button" data-model-tab="jimny" aria-selected="true" class="py-5 border-b-2 border-light-secondary text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Jimny 4x4</span>
+            </button>
+            <button role="tab" type="button" data-model-tab="grand-vitara" aria-selected="false" class="py-5 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+              <span data-design-text-token="label-lg">Grand Vitara</span>
+            </button>
+            <button role="tab" type="button" data-model-tab="fronx" aria-selected="false" class="py-5 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+              <span data-design-text-token="label-lg">FRONX Turbo</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Header Build Counter & Primary Order CTA -->
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0">
+          <a href="#order-summary" class="inline-flex items-center gap-gutter-xs lg:gap-gutter-sm px-gutter-sm lg:px-gutter-md py-gutter-sm border border-light-outline-variant bg-light-surface-container-lowest rounded-sm hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant uppercase">Build</span>
+            <span id="header-addon-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1 bg-light-secondary text-light-on-secondary rounded-sm font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#order-summary" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-sm sm:px-gutter-md lg:px-gutter-lg py-2.5 bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span id="header-cta-price" data-design-text-token="label-lg" class="tabular-nums">Order ₹15.55L</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Model Switcher -->
+      <div class="md:hidden border-t border-light-outline-variant px-gutter-md flex items-center gap-gutter-lg overflow-x-auto">
+        <button role="tab" type="button" data-model-tab="jimny" aria-selected="true" class="py-3 border-b-2 border-light-secondary text-light-on-surface font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">Jimny 4x4</span>
+        </button>
+        <button role="tab" type="button" data-model-tab="grand-vitara" aria-selected="false" class="py-3 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">Grand Vitara</span>
+        </button>
+        <button role="tab" type="button" data-model-tab="fronx" aria-selected="false" class="py-3 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">FRONX Turbo</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HERO SECTION: 12-Column Swiss Grid -->
+      <section class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+
+            <!-- Left Column: Identity, Telemetry, Trim & Finish -->
+            <div class="lg:col-span-5 py-gutter-xl lg:pr-gutter-xl lg:border-r border-light-outline-variant flex flex-col justify-between gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="hero-chassis-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider">CHASSIS // JB74W-5DR</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-1 bg-light-surface-container-high border border-light-outline-variant rounded-sm font-mono text-mono-sm text-light-on-surface uppercase">
+                    <span data-design-text-token="mono-sm">BS6 PHASE II</span>
+                  </span>
+                </div>
+
+                <h1 id="hero-model-title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance uppercase">
+                  Jimny AllGrip Pro
+                </h1>
+
+                <p id="hero-model-desc" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+                  Five-door ladder-frame 4x4 hardware engineered with a low-range transfer case, 3-link rigid axle suspension, and modular factory mounting points.
+                </p>
+              </div>
+
+              <!-- Key 3-Metric Telemetry Strip -->
+              <div class="grid grid-cols-3 border-t border-b border-light-outline-variant py-gutter-md">
+                <div class="pr-gutter-sm border-r border-light-outline-variant">
+                  <div id="metric-1-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">1,462 CC</div>
+                  <div id="metric-1-lbl" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">K15B Inline-4</div>
+                </div>
+                <div class="px-gutter-sm border-r border-light-outline-variant">
+                  <div id="metric-2-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">104.8 PS</div>
+                  <div id="metric-2-lbl" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">6,000 RPM</div>
+                </div>
+                <div class="pl-gutter-sm">
+                  <div id="metric-3-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">210 MM</div>
+                  <div id="metric-3-lbl" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Clearance</div>
+                </div>
+              </div>
+
+              <!-- Trim & Paint Configurator -->
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">01. Select Variant (Ex-Showroom)</span>
+                    <span id="selected-trim-price" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹14,77,000</span>
+                  </div>
+                  <div id="trim-selector-grid" class="grid grid-cols-2 gap-gutter-sm">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">02. Finish: <strong id="selected-color-name" class="text-light-on-surface font-semibold">Pearl Arctic White</strong></span>
+                  <div class="flex items-center gap-gutter-sm" role="radiogroup" aria-label="Exterior paint finish">
+                    <button type="button" data-color="Pearl Arctic White" aria-label="Pearl Arctic White" aria-checked="true" class="w-6 h-6 rounded-full bg-light-surface-container-lowest border-2 border-light-secondary ring-1 ring-light-outline-variant"></button>
+                    <button type="button" data-color="Bluish Black" aria-label="Bluish Black" aria-checked="false" class="w-6 h-6 rounded-full bg-light-primary-container border border-light-outline-variant"></button>
+                    <button type="button" data-color="Granite Gray" aria-label="Granite Gray" aria-checked="false" class="w-6 h-6 rounded-full bg-light-on-surface-variant border border-light-outline-variant"></button>
+                    <button type="button" data-color="Sizzling Red" aria-label="Sizzling Red" aria-checked="false" class="w-6 h-6 rounded-full bg-light-secondary border border-light-outline-variant"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: High-Contrast Studio Imagery -->
+            <div class="lg:col-span-7 py-gutter-xl lg:pl-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="relative bg-light-surface-container-lowest border border-light-outline-variant rounded-none overflow-hidden">
+                <img id="hero-vehicle-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBb30Ic5udWJyWV5b6IKbdU692ASCsYxUE-xTCCZtsx1Rmg8yg4XdJnRP63zeehxf1YBygGrupXED0OHZFh6mqiFFXxjxG3urbqvN9zUtyiW7MLobXqDgAFNECot834gNqRoXqBG-3_S0YOhxeJd1RXQD1Eh1bHKv1xzpkgEa04YRBpWwWXfQG9iczZvxOD-Z2bQuEXZ_-sTdjUnMcjLKnHynlZIOJVOZYwkiQQsB4_7q40pVs_ogfgyISf" alt="Maruti Suzuki Jimny AllGrip Pro three-quarter studio view" class="w-full aspect-video object-cover" data-stitch-original-src="ad0d2b076b98e1c6===../../images/jimny_hero_studio.jpg">
+                <div class="border-t border-light-outline-variant px-gutter-md py-gutter-sm bg-light-surface-container-low flex items-center justify-between">
+                  <span id="hero-img-caption" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">STUDIO PLATE 01 // 3/4 FRONT ELEVATION</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface uppercase tabular-nums">INDIA SPEC MY26</span>
+                </div>
+              </div>
+
+              <!-- Quick Hardware Highlights -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 border border-light-outline-variant bg-light-surface-container-lowest">
+                <div class="p-gutter-md border-b sm:border-b-0 sm:border-r border-light-outline-variant flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">precision_manufacturing</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Factory-Fitted Kit</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">OEM warranty retained on all modules.</span>
+                  </div>
+                </div>
+                <div class="p-gutter-md border-b sm:border-b-0 sm:border-r border-light-outline-variant flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">verified</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Direct NEXA Delivery</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pre-installed prior to handover.</span>
+                  </div>
+                </div>
+                <div class="p-gutter-md flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">receipt_long</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Transparent Pricing</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Itemized ex-showroom build sheet.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 01: STRUCTURED SPECIFICATION BLOCKS -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-low py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Section 01 // Engineering Telemetry</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Structured Specification Blocks</h2>
+            </div>
+            <span id="spec-model-badge" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant uppercase">JIMNY 5-DOOR · ALLGRIP PRO</span>
+          </div>
+
+          <div id="spec-blocks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: INDIVIDUAL CUSTOMIZATIONS & ACCESSORIES -->
+      <section class="border-b border-light-outline-variant bg-light-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Section 02 // Modular Hardware</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Individual Customizations &amp; Accessories</h2>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span id="addons-subtotal-label" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Accessories: ₹78,200</span>
+              <button id="clear-addons-btn" type="button" class="px-gutter-md py-gutter-xs border border-light-outline-variant bg-light-surface-container-lowest rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="mono-sm">Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="accessories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: BUILD SUMMARY & DIRECT ORDER -->
+      <section id="order-summary" class="bg-light-surface-container-low py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant grid grid-cols-1 lg:grid-cols-12">
+
+            <!-- Left: Itemized Build Sheet -->
+            <div class="lg:col-span-7 p-gutter-xl lg:border-r border-light-outline-variant flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Section 03 // Order Specification</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Custom Build Sheet</h2>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">EX-SHOWROOM DELHI</span>
+              </div>
+
+              <div id="summary-line-items" class="flex flex-col divide-y divide-light-outline-variant">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Right: Total & Direct Purchase Action -->
+            <div class="lg:col-span-5 p-gutter-xl bg-light-surface-container-low flex flex-col justify-between gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Configured Total</span>
+                  <span id="summary-total-price" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums">₹15,55,200</span>
+                </div>
+                <div class="flex items-center justify-between py-gutter-sm border-t border-b border-light-outline-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Refundable Booking Token</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹11,000</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Lock your custom build allocation at your nearest NEXA Studio. Remaining balance due at vehicle invoicing.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <button id="reserve-build-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-3.5 bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                  <span data-design-text-token="label-lg">Reserve Build — ₹11,000</span>
+                </button>
+                <button id="spec-sheet-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+                  <span data-design-text-token="label-lg">Save Configuration Reference</span>
+                </button>
+              </div>
+
+              <!-- Confirmation Banner (hidden until clicked) -->
+              <div id="order-confirmation" hidden class="p-gutter-md bg-light-surface-container-lowest border border-light-secondary flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Build Allocation Reserved</span>
+                  <span id="booking-ref-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">REF: MS-NEXA-2026-8419</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Swiss Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Maruti Suzuki India Limited · NEXA Custom Spec</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Prices shown are Ex-Showroom New Delhi (INR)</span>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="ad0d2b076b98e1c6===../../images/jimny_hero_studio.jpg|||d10bd5d0fbd7caae===../../images/grand_vitara_studio.jpg|||c1080aa24e1c5302===../../images/fronx_studio.jpg|||69ac56c0ea5f015f===../../images/accessory_wheel_pack.jpg|||fe3f6ff84bc1d0af===../../images/accessory_roof_rack.jpg|||c7596100b9b9b9a2===../../images/accessory_skid_plate.jpg">
+    const MODELS = {
+      'jimny': {
+        name: 'Jimny AllGrip Pro',
+        chassis: 'CHASSIS // JB74W-5DR',
+        badge: 'JIMNY 5-DOOR · ALLGRIP PRO',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBb30Ic5udWJyWV5b6IKbdU692ASCsYxUE-xTCCZtsx1Rmg8yg4XdJnRP63zeehxf1YBygGrupXED0OHZFh6mqiFFXxjxG3urbqvN9zUtyiW7MLobXqDgAFNECot834gNqRoXqBG-3_S0YOhxeJd1RXQD1Eh1bHKv1xzpkgEa04YRBpWwWXfQG9iczZvxOD-Z2bQuEXZ_-sTdjUnMcjLKnHynlZIOJVOZYwkiQQsB4_7q40pVs_ogfgyISf',
+        caption: 'STUDIO PLATE 01 // 3/4 FRONT ELEVATION',
+        desc: 'Five-door ladder-frame 4x4 hardware engineered with a low-range transfer case, 3-link rigid axle suspension, and modular factory mounting points.',
+        metrics: [
+          { val: '1,462 CC', lbl: 'K15B Inline-4' },
+          { val: '104.8 PS', lbl: '6,000 RPM' },
+          { val: '210 MM', lbl: 'Clearance' }
+        ],
+        trims: [
+          { id: 'zeta-mt', name: 'Zeta 5MT 4x4', price: 1269000 },
+          { id: 'alpha-mt', name: 'Alpha 5MT 4x4', price: 1356000 },
+          { id: 'zeta-at', name: 'Zeta 4AT 4x4', price: 1375000 },
+          { id: 'alpha-at', name: 'Alpha 4AT Dual', price: 1477000 }
+        ],
+        defaultTrim: 'alpha-at',
+        specs: [
+          {
+            code: 'SPEC 01',
+            title: 'Powertrain & Gearbox',
+            rows: [
+              ['Engine', '1,462 cc K15B'],
+              ['Max Output', '104.8 PS @ 6,000'],
+              ['Peak Torque', '134.2 Nm @ 4,000'],
+              ['Mileage (ARAI)', '16.39 km/l']
+            ]
+          },
+          {
+            code: 'SPEC 02',
+            title: 'Chassis & Driveline',
+            rows: [
+              ['Frame', 'Ladder Frame'],
+              ['Drivetrain', 'AllGrip Pro 4WD'],
+              ['Transfer Case', '2H / 4H / 4L'],
+              ['Axle Type', '3-Link Rigid']
+            ]
+          },
+          {
+            code: 'SPEC 03',
+            title: 'Off-Road Geometry',
+            rows: [
+              ['Clearance', '210 mm'],
+              ['Approach', '36 deg'],
+              ['Breakover', '24 deg'],
+              ['Departure', '47 deg']
+            ]
+          },
+          {
+            code: 'SPEC 04',
+            title: 'Safety & Cockpit',
+            rows: [
+              ['Airbags', '6 Standard'],
+              ['Traction', 'Brake LSD + ESP'],
+              ['Display', '9" SmartPlay Pro+'],
+              ['Headlamps', 'LED + Washer']
+            ]
+          }
+        ]
+      },
+      'grand-vitara': {
+        name: 'Grand Vitara Hybrid',
+        chassis: 'CHASSIS // YFG-HEV',
+        badge: 'GRAND VITARA · INTELLIGENT ELECTRIC HYBRID',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBX7wTIg_EwwSdb5r8XQ89akUxht1N6tWzpgW_JJcKiay3yOEW9k7uFjD4n3E5A4huw53rkPgQtaYdqNYb4-HqeJfN9Kt5wxoHQiMAVPG38L_peYiLfRmbLaANncQ5bEh92BsWJuA4KkId9fAOQC5LNexSWLAPROiIotY4Ut2g10wfUhGO888CUyR2M9wgxTPbhtG2NtxVDVUAGWOzn5RLLDQ6kO8h1XkfsMm3JsdZpv8fr8aCbAAj5MFJOrpM',
+        caption: 'STUDIO PLATE 02 // STRONG HYBRID SPEC',
+        desc: 'Mid-size architectural SUV combining Atkinson-cycle e-CVT strong hybrid propulsion with optional AllGrip Select AWD capability.',
+        metrics: [
+          { val: '1,490 CC', lbl: 'M15D Hybrid' },
+          { val: '115.5 PS', lbl: 'Combined Output' },
+          { val: '27.97 KM/L', lbl: 'ARAI Efficiency' }
+        ],
+        trims: [
+          { id: 'delta-mt', name: 'Delta Smart Hybrid', price: 1210000 },
+          { id: 'zeta-at', name: 'Zeta+ e-CVT', price: 1799000 },
+          { id: 'alpha-awd', name: 'Alpha AllGrip AWD', price: 1691000 },
+          { id: 'alpha-hev', name: 'Alpha+ e-CVT Dual', price: 1977000 }
+        ],
+        defaultTrim: 'alpha-hev',
+        specs: [
+          {
+            code: 'SPEC 01',
+            title: 'Hybrid Powertrain',
+            rows: [
+              ['Engine', '1,490 cc 3-Cyl'],
+              ['Battery', '177.6V Li-Ion'],
+              ['Transmission', 'e-CVT Automatic'],
+              ['Mileage (ARAI)', '27.97 km/l']
+            ]
+          },
+          {
+            code: 'SPEC 02',
+            title: 'Chassis & Dynamics',
+            rows: [
+              ['Platform', 'Global C-Platform'],
+              ['Drive Modes', 'EV / Eco / Power'],
+              ['Brakes', 'All-Wheel Disc'],
+              ['Wheelbase', '2,600 mm']
+            ]
+          },
+          {
+            code: 'SPEC 03',
+            title: 'Dimensions & Capacity',
+            rows: [
+              ['Length', '4,345 mm'],
+              ['Clearance', '210 mm'],
+              ['Boot Space', '373 Litres'],
+              ['Fuel Tank', '45 Litres']
+            ]
+          },
+          {
+            code: 'SPEC 04',
+            title: 'Cockpit & Telemetry',
+            rows: [
+              ['Cluster', '7" Digital HUD'],
+              ['Camera', '360° Surround'],
+              ['Seating', 'Ventilated Front'],
+              ['Airbags', '6 Standard']
+            ]
+          }
+        ]
+      },
+      'fronx': {
+        name: 'FRONX 1.0L Turbo',
+        chassis: 'CHASSIS // YTB-BOOSTERJET',
+        badge: 'FRONX · 1.0L BOOSTERJET TURBO',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDzdzZgiL3zmZrqRf0E2JfD6xaZfAyhtFrVjnn1DoRCsuNPKhWB7UOaQ10dHk1BcxCVKaGnP8MFvCzTW7NE3Ta3Z6r8yJS29iRBCXdJMswAuPjc5kiV7dM8VohZIOWMYvm1CQxP9W6EZ9ngg-F-qwpYfX9svmC_yqPltHY-A9U-I5sbF-xzamLC5P_pgaNPSH_1PVQfDjq-6RX8NUetF9ggeAcCRoFvqTe_N9CBpMGFX26fa9gX',
+        caption: 'STUDIO PLATE 03 // TURBO COUPE CROSSOVER',
+        desc: 'Compact aerodynamic coupe-crossover powered by a direct-injection 1.0L Boosterjet turbo engine with paddle-shift 6-speed automatic.',
+        metrics: [
+          { val: '998 CC', lbl: 'K10C Boosterjet' },
+          { val: '100.0 PS', lbl: '5,500 RPM' },
+          { val: '147.6 NM', lbl: '2,000 RPM' }
+        ],
+        trims: [
+          { id: 'delta-plus-t', name: 'Delta+ 1.0 Turbo MT', price: 972000 },
+          { id: 'zeta-t-mt', name: 'Zeta 1.0 Turbo MT', price: 1055000 },
+          { id: 'alpha-t-mt', name: 'Alpha 1.0 Turbo MT', price: 1147000 },
+          { id: 'alpha-t-at', name: 'Alpha 1.0 Turbo 6AT', price: 1208000 }
+        ],
+        defaultTrim: 'alpha-t-at',
+        specs: [
+          {
+            code: 'SPEC 01',
+            title: 'Boosterjet Engine',
+            rows: [
+              ['Engine', '998 cc Turbo'],
+              ['Max Output', '100.0 PS @ 5,500'],
+              ['Peak Torque', '147.6 Nm'],
+              ['Mileage (ARAI)', '20.01 km/l']
+            ]
+          },
+          {
+            code: 'SPEC 02',
+            title: 'Drivetrain & Chassis',
+            rows: [
+              ['Gearbox', '6-Speed AT + Paddles'],
+              ['Platform', 'HEARTECT'],
+              ['Front Susp.', 'MacPherson Strut'],
+              ['Turning Rad.', '4.9 m']
+            ]
+          },
+          {
+            code: 'SPEC 03',
+            title: 'Dimensions & Weight',
+            rows: [
+              ['Length', '3,995 mm'],
+              ['Width', '1,765 mm'],
+              ['Clearance', '190 mm'],
+              ['Boot Space', '308 Litres']
+            ]
+          },
+          {
+            code: 'SPEC 04',
+            title: 'Safety & Tech',
+            rows: [
+              ['Airbags', '6 Standard'],
+              ['HUD', 'Pop-Up Color HUD'],
+              ['Display', '9" SmartPlay Pro+'],
+              ['Charger', 'Wireless Qi']
+            ]
+          }
+        ]
+      }
+    };
+
+    const ACCESSORIES = [
+      {
+        id: 'wheel-pack',
+        code: 'MOD-01',
+        name: '15" Matte-Black Forged Alloy + A/T Set',
+        price: 64000,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAOJjtSMmmp8Mu__WU7R2d4n-zl1RPtL4T6ZM5ykdqyGmy0myZi1eFA04NDfdZUUONb-l9reZ50tNZHPas8ANZMvoydJfgjo_g3mGCJryZ3dPWoT5gT6fLJI2dSfWpEA6SGmj64ehwMYW8FD_zZ7QuItWBLdFIIEtFcxzagMWTngHwHZW7vfYl20IiKVTbfhkPaFAvdQH1stg0_StujjbYxcs2SeUJTmBIlwCvxGcvIidEoFzx1qgEHb9TXQ4XT',
+        desc: 'Set of 5 flow-formed matte-black alloys wrapped in 215/75 R15 all-terrain tread.'
+      },
+      {
+        id: 'roof-rack',
+        code: 'MOD-02',
+        name: 'Expedition Aluminum Roof Rack',
+        price: 28500,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBkftkE4ftQirqxpXqibNVhzeBRoUOLSFFOdntiD4p3NoP_t3SrLPZ_OBwK6xmIEDElX03wmr6H9gn3upKn7wAvmooj4l1MFosIvnzhLrRr4NjQa8b0ykOsB5wSDP8e6ZFACKRt80bsg5jylQERS9lZhnpha3_t5lzyeJNkv8NJeR5EU_LdoYdmL8H1ARa12A4N18vobNZ45N6dlzKEopXcNOd0wm1awOWbV6C3_bwkrliCYXFJSlKh8Mq_x2c',
+        desc: 'Powder-coated extruded aluminum tray rated for 50 kg dynamic roof load.'
+      },
+      {
+        id: 'skid-plate',
+        code: 'MOD-03',
+        name: '4mm Stamped Underbody Skid Plate',
+        price: 14200,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDRAGUjwLxrJM41Fti0w7FwXRg7xTJd6bWCH9urWQZrg3VXxXNjgdo2O3am4VwWWTOMst3P0K2X3VDpHXIa4on8LaVZjn4IbjJdpuATRY_YuIMdtjTjJHY6io4FvuhDrYUc5up5qQDJkAzCFRYtTUpPLtul_ny8xdQYBJ8-iKnDGdiu1n7tTDU6GuBgzH6I4NFBnhPhmdMn9VlYIL525SJVM9y550DaSSwz1nE_lWjua_DxPfSYr5fElP6vfpo',
+        desc: 'Heavy-gauge stamped steel sump and transfer-case guard with recovery points.'
+      },
+      {
+        id: 'snorkel-kit',
+        code: 'MOD-04',
+        name: 'Raised Air-Intake Snorkel Assembly',
+        price: 18900,
+        image: null,
+        desc: 'UV-stabilized LLDPE intake raising clean-air induction height by 620 mm.'
+      },
+      {
+        id: 'cabin-liners',
+        code: 'MOD-05',
+        name: 'All-Weather 3D TPE Cabin & Boot Liners',
+        price: 6400,
+        image: null,
+        desc: 'Laser-scanned high-wall floor trays with retention clips and washable finish.'
+      },
+      {
+        id: 'led-aux',
+        code: 'MOD-06',
+        name: 'Auxiliary IP68 LED Spot Lamp Pair',
+        price: 16800,
+        image: null,
+        desc: '4,800-lumen sealed beam auxiliary lamps with factory-loomed cockpit switch.'
+      }
+    ];
+
+    let activeModelKey = 'jimny';
+    let activeTrimId = MODELS['jimny'].defaultTrim;
+    let activeColor = 'Pearl Arctic White';
+    let selectedAddons = new Set(['wheel-pack', 'skid-plate']);
+
+    function formatINR(num) {
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    function formatLakh(num) {
+      return '₹' + (num / 100000).toFixed(2) + ' L';
+    }
+
+    function renderAll() {
+      const model = MODELS[activeModelKey];
+      const trim = model.trims.find(t => t.id === activeTrimId) || model.trims[0];
+
+      // Hero updates
+      document.getElementById('hero-chassis-code').textContent = model.chassis;
+      document.getElementById('hero-model-title').textContent = model.name;
+      document.getElementById('hero-model-desc').textContent = model.desc;
+      document.getElementById('hero-vehicle-img').src = model.image;
+      document.getElementById('hero-vehicle-img').alt = `Maruti Suzuki ${model.name} studio view`;
+      document.getElementById('hero-img-caption').textContent = model.caption;
+      document.getElementById('spec-model-badge').textContent = model.badge;
+
+      model.metrics.forEach((m, idx) => {
+        document.getElementById(`metric-${idx + 1}-val`).textContent = m.val;
+        document.getElementById(`metric-${idx + 1}-lbl`).textContent = m.lbl;
+      });
+
+      document.getElementById('selected-trim-price').textContent = formatINR(trim.price);
+      document.getElementById('selected-color-name').textContent = activeColor;
+
+      // Trim selector grid
+      const trimGrid = document.getElementById('trim-selector-grid');
+      trimGrid.innerHTML = model.trims.map(t => {
+        const isSelected = t.id === trim.id;
+        return `
+          <button
+            type="button"
+            data-trim-id="${t.id}"
+            aria-pressed="${isSelected}"
+            class="p-gutter-sm text-left border rounded-sm transition-colors duration-state-change ease-state-change ${isSelected ? 'border-light-primary bg-light-surface-container-low' : 'border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary'}"
+          >
+            <div data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">${t.name}</div>
+            <div data-design-text-token="mono-sm" class="font-mono text-mono-sm ${isSelected ? 'text-light-secondary' : 'text-light-on-surface-variant'} tabular-nums">${formatLakh(t.price)}</div>
+          </button>
+        `;
+      }).join('');
+
+      trimGrid.querySelectorAll('[data-trim-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTrimId = btn.dataset.trimId;
+          renderAll();
+        });
+      });
+
+      // Spec blocks
+      const specGrid = document.getElementById('spec-blocks-grid');
+      specGrid.innerHTML = model.specs.map(block => `
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-none p-gutter-lg flex flex-col gap-gutter-md"
+        >
+          <header class="flex items-baseline justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${block.title}</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">${block.code}</span>
+          </header>
+          <dl class="flex flex-col divide-y divide-light-outline-variant">
+            ${block.rows.map(([k, v]) => `
+              <div class="py-gutter-sm flex items-baseline justify-between gap-gutter-sm">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${k}</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums text-right">${v}</dd>
+              </div>
+            `).join('')}
+          </dl>
+        </article>
+      `).join('');
+
+      // Accessories grid
+      const accGrid = document.getElementById('accessories-grid');
+      accGrid.innerHTML = ACCESSORIES.map(acc => {
+        const isAdded = selectedAddons.has(acc.id);
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full bg-light-surface-container-lowest border ${isAdded ? 'border-light-primary' : 'border-light-outline-variant'} rounded-none flex flex-col justify-between transition-colors duration-state-change ease-state-change"
+          >
+            <div>
+              ${acc.image ? `
+                <div class="border-b border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+                  <img src="${acc.image}" alt="${acc.name}" class="w-full h-44 object-cover">
+                </div>
+              ` : ''}
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${acc.code}</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md ${isAdded ? 'text-light-secondary' : 'text-light-on-surface'} tabular-nums">+${formatINR(acc.price)}</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">${acc.name}</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">${acc.desc}</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between bg-light-surface-container-low">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">${isAdded ? 'Included in Build' : 'Optional Module'}</span>
+              <button
+                type="button"
+                data-addon-toggle="${acc.id}"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change ${isAdded ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'}"
+              >
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">${isAdded ? 'check' : 'add'}</span>
+                <span data-design-text-token="label-md">${isAdded ? 'Added' : 'Add Module'}</span>
+              </button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      accGrid.querySelectorAll('[data-addon-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.addonToggle;
+          if (selectedAddons.has(id)) {
+            selectedAddons.delete(id);
+          } else {
+            selectedAddons.add(id);
+          }
+          renderAll();
+        });
+      });
+
+      // Totals & Summary
+      let addonsTotal = 0;
+      const summaryLines = [
+        { label: `${model.name} — ${trim.name} (${activeColor})`, price: trim.price }
+      ];
+      ACCESSORIES.forEach(acc => {
+        if (selectedAddons.has(acc.id)) {
+          addonsTotal += acc.price;
+          summaryLines.push({ label: `${acc.code} · ${acc.name}`, price: acc.price });
+        }
+      });
+      const grandTotal = trim.price + addonsTotal;
+
+      document.getElementById('header-addon-count').querySelector('span').textContent = String(selectedAddons.size);
+      document.getElementById('header-cta-price').textContent = `Order ₹${(grandTotal / 100000).toFixed(2)}L`;
+      document.getElementById('addons-subtotal-label').textContent = `Accessories: ${formatINR(addonsTotal)}`;
+      document.getElementById('summary-total-price').textContent = formatINR(grandTotal);
+
+      document.getElementById('summary-line-items').innerHTML = summaryLines.map(item => `
+        <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${item.label}</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">${formatINR(item.price)}</span>
+        </div>
+      `).join('');
+    }
+
+    // Model tab listeners
+    document.querySelectorAll('[data-model-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeModelKey = tab.dataset.modelTab;
+        activeTrimId = MODELS[activeModelKey].defaultTrim;
+        document.querySelectorAll('[data-model-tab]').forEach(t => {
+          const active = t.dataset.modelTab === activeModelKey;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('border-light-secondary', active);
+          t.classList.toggle('text-light-on-surface', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        renderAll();
+      });
+    });
+
+    // Color swatch listeners
+    document.querySelectorAll('[data-color]').forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        activeColor = swatch.dataset.color;
+        document.querySelectorAll('[data-color]').forEach(s => {
+          const active = s.dataset.color === activeColor;
+          s.setAttribute('aria-checked', String(active));
+          s.classList.toggle('border-2', active);
+          s.classList.toggle('border-light-secondary', active);
+          s.classList.toggle('ring-1', active);
+          s.classList.toggle('ring-light-outline-variant', active);
+          s.classList.toggle('border', !active);
+          s.classList.toggle('border-light-outline-variant', !active);
+        });
+        renderAll();
+      });
+    });
+
+    document.getElementById('clear-addons-btn').addEventListener('click', () => {
+      selectedAddons.clear();
+      renderAll();
+    });
+
+    document.getElementById('reserve-build-btn').addEventListener('click', () => {
+      const conf = document.getElementById('order-confirmation');
+      conf.hidden = false;
+      const code = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('booking-ref-text').textContent = `REF: MS-NEXA-2026-${code}`;
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>

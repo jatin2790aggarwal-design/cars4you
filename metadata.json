@@ -1,0 +1,6 @@
+{
+  "name": "Maruti Suzuki Custom Spec Showcase",
+  "description": "Swiss-grid automotive specification showcase and modular configurator for Maruti Suzuki NEXA vehicles: Jimny AllGrip Pro, Grand Vitara Hybrid, and FRONX 1.0L Turbo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
