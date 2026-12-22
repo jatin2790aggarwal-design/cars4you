@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { Factory, ReceiptText, ShieldCheck } from 'lucide-react';
 import {
@@ -9,14 +8,18 @@ import {
   formatLakh,
   type VehicleModel,
   type VehicleTrim,
+  type ViewMode,
 } from '@/lib/catalog';
+import { VehicleStudioViewer } from '@/components/VehicleStudioViewer';
 
 interface HeroShowcaseProps {
   model: VehicleModel;
   activeTrim: VehicleTrim;
   activeColor: string;
+  viewMode: ViewMode;
   onSelectTrim: (trimId: string) => void;
   onSelectColor: (colorName: string) => void;
+  onChangeViewMode: (mode: ViewMode) => void;
 }
 
 const HIGHLIGHTS = [
@@ -41,8 +44,10 @@ export function HeroShowcase({
   model,
   activeTrim,
   activeColor,
+  viewMode,
   onSelectTrim,
   onSelectColor,
+  onChangeViewMode,
 }: HeroShowcaseProps) {
   const activePaintObj =
     PAINT_FINISHES.find((f) => f.name === activeColor) ?? PAINT_FINISHES[0];
@@ -193,53 +198,14 @@ export function HeroShowcase({
             </div>
           </div>
 
-          {/* Right Column: High-Contrast Studio Imagery */}
+          {/* Right Column: Interactive Multi-Angle & 360° Studio Viewer */}
           <div className="lg:col-span-7 py-8 lg:pl-8 flex flex-col justify-between gap-4">
-            <div className="relative bg-surface-lowest border border-outline-variant overflow-hidden flex-1 flex flex-col">
-              <div className="relative w-full aspect-video lg:flex-1 lg:min-h-[340px] bg-surface-low overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={model.key}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={model.image}
-                      alt={model.imageAlt}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover object-center"
-                      referrerPolicy="no-referrer"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Studio Plate Caption Bar */}
-              <div className="border-t border-outline-variant px-4 py-2.5 bg-surface-low flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs text-on-surface-variant uppercase tracking-wide">
-                  {model.caption}
-                </span>
-                <div className="flex items-center gap-3 font-mono text-xs text-on-surface uppercase tracking-wide tabular-nums">
-                  <span className="hidden sm:inline-flex items-center gap-1.5 text-on-surface-variant">
-                    <span
-                      className="inline-block w-2.5 h-2.5 rounded-full border border-outline-variant"
-                      style={{ backgroundColor: activePaintObj.hex }}
-                      aria-hidden="true"
-                    />
-                    {activeColor}
-                  </span>
-                  <span className="hidden sm:inline text-outline-variant" aria-hidden="true">
-                    ·
-                  </span>
-                  <span>India Spec MY26</span>
-                </div>
-              </div>
-            </div>
+            <VehicleStudioViewer
+              model={model}
+              activeColor={activeColor}
+              viewMode={viewMode}
+              onChangeViewMode={onChangeViewMode}
+            />
 
             {/* 3-Column Hardware Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-3 border border-outline-variant bg-surface-lowest">

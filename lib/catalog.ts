@@ -1,13 +1,40 @@
 import type { StaticImageData } from 'next/image';
 
 import jimnyHeroImg from '@/src/assets/images/jimny_hero_studio_1797947599434.jpg';
+import jimnySideRedImg from '@/src/assets/images/jimny_360_side_red_1797948275448.jpg';
+import jimnyFrontRedImg from '@/src/assets/images/jimny_360_front_red_1797948280149.jpg';
+import jimnyRear34RedImg from '@/src/assets/images/jimny_360_rear_34_red_1797948281989.jpg';
+import jimnyRearRedImg from '@/src/assets/images/jimny_360_rear_red_1797948280488.jpg';
 import grandVitaraHeroImg from '@/src/assets/images/grand_vitara_studio_1797947601810.jpg';
+import grandVitaraFrontRedImg from '@/src/assets/images/grand_vitara_front_red_1797949151868.jpg';
+import grandVitaraSideRedImg from '@/src/assets/images/grand_vitara_side_red_1797948281345.jpg';
+import grandVitaraRear34RedImg from '@/src/assets/images/grand_vitara_rear_34_red_1797949152217.jpg';
+import grandVitaraRearRedImg from '@/src/assets/images/grand_vitara_rear_red_1797949152130.jpg';
 import fronxHeroImg from '@/src/assets/images/fronx_studio_1797947602521.jpg';
+import fronxFrontRedImg from '@/src/assets/images/fronx_front_red_1797949154150.jpg';
+import fronxSideRedImg from '@/src/assets/images/fronx_side_red_1797948282484.jpg';
+import fronxRear34RedImg from '@/src/assets/images/fronx_rear_34_red_1797949152116.jpg';
+import fronxRearRedImg from '@/src/assets/images/fronx_rear_red_1797949154175.jpg';
 import wheelPackImg from '@/src/assets/images/accessory_wheel_pack_1797947600417.jpg';
 import roofRackImg from '@/src/assets/images/accessory_roof_rack_1797947601555.jpg';
 import skidPlateImg from '@/src/assets/images/accessory_skid_plate_1797947601095.jpg';
 
 export type ModelKey = 'jimny' | 'grand-vitara' | 'fronx';
+
+export type ViewMode = 'hero' | 'front' | 'side' | 'back' | 'spin360';
+
+export interface StudioPlate {
+  id: string;
+  angleDeg: number;
+  label: string;
+  caption: string;
+  image: StaticImageData;
+  imageAlt: string;
+  /** True when the source photo uses high-chroma Sizzling Red paint for lossless multi-color recoloring */
+  isRecolorable: boolean;
+  /** True to mirror horizontally for symmetric orbital continuity */
+  mirrorX?: boolean;
+}
 
 export interface VehicleMetric {
   val: string;
@@ -36,6 +63,14 @@ export interface VehicleModel {
   image: StaticImageData;
   imageAlt: string;
   caption: string;
+  /** Native paint color of the default 3/4 hero studio plate */
+  heroNativeColor: string;
+  /** True if the hero 3/4 plate itself supports lossless crimson-chroma paint recoloring */
+  heroIsRecolorable: boolean;
+  frontPlate: StudioPlate;
+  sidePlate: StudioPlate;
+  rearPlate: StudioPlate;
+  spin360Plates: StudioPlate[];
   desc: string;
   metrics: [VehicleMetric, VehicleMetric, VehicleMetric];
   trims: VehicleTrim[];
@@ -137,6 +172,93 @@ export const MODELS: Record<ModelKey, VehicleModel> = {
     image: jimnyHeroImg,
     imageAlt: 'Maruti Suzuki Jimny AllGrip Pro five-door SUV three-quarter front studio view',
     caption: 'STUDIO PLATE 01 · 3/4 FRONT ELEVATION',
+    heroNativeColor: 'Pearl Arctic White',
+    heroIsRecolorable: false,
+    frontPlate: {
+      id: 'jimny-front',
+      angleDeg: 0,
+      label: 'Front',
+      caption: 'STUDIO PLATE 02 · 0° FRONT ELEVATION',
+      image: jimnyFrontRedImg,
+      imageAlt: 'Maruti Suzuki Jimny AllGrip Pro straight front elevation studio view',
+      isRecolorable: true,
+    },
+    sidePlate: {
+      id: 'jimny-side-left',
+      angleDeg: 270,
+      label: 'Side View',
+      caption: 'STUDIO PLATE 03 · 90° SIDE ELEVATION',
+      image: jimnySideRedImg,
+      imageAlt: 'Maruti Suzuki Jimny AllGrip Pro pure side profile studio view',
+      isRecolorable: true,
+    },
+    rearPlate: {
+      id: 'jimny-rear',
+      angleDeg: 180,
+      label: 'Back',
+      caption: 'STUDIO PLATE 04 · 180° REAR ELEVATION',
+      image: jimnyRearRedImg,
+      imageAlt: 'Maruti Suzuki Jimny AllGrip Pro straight rear elevation studio view',
+      isRecolorable: true,
+    },
+    spin360Plates: [
+      {
+        id: 'jimny-front',
+        angleDeg: 0,
+        label: 'Front',
+        caption: '360° ORBIT · 0° FRONT ELEVATION',
+        image: jimnyFrontRedImg,
+        imageAlt: 'Maruti Suzuki Jimny AllGrip Pro front elevation view',
+        isRecolorable: true,
+      },
+      {
+        id: 'jimny-side-right',
+        angleDeg: 60,
+        label: 'Side Right',
+        caption: '360° ORBIT · 60° SIDE PROFILE (R)',
+        image: jimnySideRedImg,
+        imageAlt: 'Maruti Suzuki Jimny AllGrip Pro right side profile view',
+        isRecolorable: true,
+        mirrorX: true,
+      },
+      {
+        id: 'jimny-rear-34-right',
+        angleDeg: 120,
+        label: 'Rear 3/4 R',
+        caption: '360° ORBIT · 120° REAR QUARTER (R)',
+        image: jimnyRear34RedImg,
+        imageAlt: 'Maruti Suzuki Jimny AllGrip Pro rear three-quarter right view',
+        isRecolorable: true,
+      },
+      {
+        id: 'jimny-rear',
+        angleDeg: 180,
+        label: 'Rear',
+        caption: '360° ORBIT · 180° REAR ELEVATION',
+        image: jimnyRearRedImg,
+        imageAlt: 'Maruti Suzuki Jimny AllGrip Pro rear elevation view',
+        isRecolorable: true,
+      },
+      {
+        id: 'jimny-rear-34-left',
+        angleDeg: 240,
+        label: 'Rear 3/4 L',
+        caption: '360° ORBIT · 240° REAR QUARTER (L)',
+        image: jimnyRear34RedImg,
+        imageAlt: 'Maruti Suzuki Jimny AllGrip Pro rear three-quarter left view',
+        isRecolorable: true,
+        mirrorX: true,
+      },
+      {
+        id: 'jimny-side-left',
+        angleDeg: 300,
+        label: 'Side Left',
+        caption: '360° ORBIT · 300° SIDE PROFILE (L)',
+        image: jimnySideRedImg,
+        imageAlt: 'Maruti Suzuki Jimny AllGrip Pro left side profile view',
+        isRecolorable: true,
+      },
+    ],
     desc: 'Five-door ladder-frame 4x4 hardware engineered with a low-range transfer case, 3-link rigid axle suspension, and modular factory mounting points.',
     metrics: [
       { val: '1,462 CC', lbl: 'K15B Inline-4' },
@@ -203,6 +325,93 @@ export const MODELS: Record<ModelKey, VehicleModel> = {
     image: grandVitaraHeroImg,
     imageAlt: 'Maruti Suzuki Grand Vitara Hybrid mid-size SUV three-quarter front studio view',
     caption: 'STUDIO PLATE 02 · STRONG HYBRID SPEC',
+    heroNativeColor: 'Granite Gray',
+    heroIsRecolorable: false,
+    frontPlate: {
+      id: 'gv-front',
+      angleDeg: 0,
+      label: 'Front',
+      caption: 'STUDIO PLATE 02 · 0° FRONT ELEVATION',
+      image: grandVitaraFrontRedImg,
+      imageAlt: 'Maruti Suzuki Grand Vitara Hybrid straight front elevation studio view',
+      isRecolorable: true,
+    },
+    sidePlate: {
+      id: 'gv-side-right',
+      angleDeg: 90,
+      label: 'Side View',
+      caption: 'STUDIO PLATE 03 · 90° SIDE ELEVATION',
+      image: grandVitaraSideRedImg,
+      imageAlt: 'Maruti Suzuki Grand Vitara Hybrid pure side profile studio view',
+      isRecolorable: true,
+    },
+    rearPlate: {
+      id: 'gv-rear',
+      angleDeg: 180,
+      label: 'Back',
+      caption: 'STUDIO PLATE 04 · 180° REAR ELEVATION',
+      image: grandVitaraRearRedImg,
+      imageAlt: 'Maruti Suzuki Grand Vitara Hybrid straight rear elevation studio view',
+      isRecolorable: true,
+    },
+    spin360Plates: [
+      {
+        id: 'gv-front',
+        angleDeg: 0,
+        label: 'Front',
+        caption: '360° ORBIT · 0° FRONT ELEVATION',
+        image: grandVitaraFrontRedImg,
+        imageAlt: 'Maruti Suzuki Grand Vitara Hybrid front elevation view',
+        isRecolorable: true,
+      },
+      {
+        id: 'gv-side-right',
+        angleDeg: 60,
+        label: 'Side Right',
+        caption: '360° ORBIT · 60° SIDE PROFILE (R)',
+        image: grandVitaraSideRedImg,
+        imageAlt: 'Maruti Suzuki Grand Vitara Hybrid right side profile view',
+        isRecolorable: true,
+      },
+      {
+        id: 'gv-rear-34-right',
+        angleDeg: 120,
+        label: 'Rear 3/4 R',
+        caption: '360° ORBIT · 120° REAR QUARTER (R)',
+        image: grandVitaraRear34RedImg,
+        imageAlt: 'Maruti Suzuki Grand Vitara Hybrid rear three-quarter right view',
+        isRecolorable: true,
+      },
+      {
+        id: 'gv-rear',
+        angleDeg: 180,
+        label: 'Back',
+        caption: '360° ORBIT · 180° REAR ELEVATION',
+        image: grandVitaraRearRedImg,
+        imageAlt: 'Maruti Suzuki Grand Vitara Hybrid rear elevation view',
+        isRecolorable: true,
+      },
+      {
+        id: 'gv-rear-34-left',
+        angleDeg: 240,
+        label: 'Rear 3/4 L',
+        caption: '360° ORBIT · 240° REAR QUARTER (L)',
+        image: grandVitaraRear34RedImg,
+        imageAlt: 'Maruti Suzuki Grand Vitara Hybrid rear three-quarter left view',
+        isRecolorable: true,
+        mirrorX: true,
+      },
+      {
+        id: 'gv-side-left',
+        angleDeg: 300,
+        label: 'Side Left',
+        caption: '360° ORBIT · 300° SIDE PROFILE (L)',
+        image: grandVitaraSideRedImg,
+        imageAlt: 'Maruti Suzuki Grand Vitara Hybrid left side profile view',
+        isRecolorable: true,
+        mirrorX: true,
+      },
+    ],
     desc: 'Mid-size architectural SUV combining Atkinson-cycle e-CVT strong hybrid propulsion with optional AllGrip Select AWD capability.',
     metrics: [
       { val: '1,490 CC', lbl: 'M15D Hybrid' },
@@ -269,6 +478,93 @@ export const MODELS: Record<ModelKey, VehicleModel> = {
     image: fronxHeroImg,
     imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo coupe-crossover three-quarter front studio view',
     caption: 'STUDIO PLATE 03 · TURBO COUPE CROSSOVER',
+    heroNativeColor: 'Sizzling Red',
+    heroIsRecolorable: true,
+    frontPlate: {
+      id: 'fronx-front',
+      angleDeg: 0,
+      label: 'Front',
+      caption: 'STUDIO PLATE 02 · 0° FRONT ELEVATION',
+      image: fronxFrontRedImg,
+      imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo straight front elevation studio view',
+      isRecolorable: true,
+    },
+    sidePlate: {
+      id: 'fronx-side-left',
+      angleDeg: 270,
+      label: 'Side View',
+      caption: 'STUDIO PLATE 03 · 90° SIDE ELEVATION',
+      image: fronxSideRedImg,
+      imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo pure side profile studio view',
+      isRecolorable: true,
+    },
+    rearPlate: {
+      id: 'fronx-rear',
+      angleDeg: 180,
+      label: 'Back',
+      caption: 'STUDIO PLATE 04 · 180° REAR ELEVATION',
+      image: fronxRearRedImg,
+      imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo straight rear elevation studio view',
+      isRecolorable: true,
+    },
+    spin360Plates: [
+      {
+        id: 'fronx-front',
+        angleDeg: 0,
+        label: 'Front',
+        caption: '360° ORBIT · 0° FRONT ELEVATION',
+        image: fronxFrontRedImg,
+        imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo front elevation view',
+        isRecolorable: true,
+      },
+      {
+        id: 'fronx-side-r',
+        angleDeg: 60,
+        label: 'Side Right',
+        caption: '360° ORBIT · 60° SIDE PROFILE (R)',
+        image: fronxSideRedImg,
+        imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo right side profile view',
+        isRecolorable: true,
+        mirrorX: true,
+      },
+      {
+        id: 'fronx-rear-34-r',
+        angleDeg: 120,
+        label: 'Rear 3/4 R',
+        caption: '360° ORBIT · 120° REAR QUARTER (R)',
+        image: fronxRear34RedImg,
+        imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo rear three-quarter right view',
+        isRecolorable: true,
+      },
+      {
+        id: 'fronx-rear',
+        angleDeg: 180,
+        label: 'Back',
+        caption: '360° ORBIT · 180° REAR ELEVATION',
+        image: fronxRearRedImg,
+        imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo rear elevation view',
+        isRecolorable: true,
+      },
+      {
+        id: 'fronx-rear-34-l',
+        angleDeg: 240,
+        label: 'Rear 3/4 L',
+        caption: '360° ORBIT · 240° REAR QUARTER (L)',
+        image: fronxRear34RedImg,
+        imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo rear three-quarter left view',
+        isRecolorable: true,
+        mirrorX: true,
+      },
+      {
+        id: 'fronx-side-l',
+        angleDeg: 300,
+        label: 'Side Left',
+        caption: '360° ORBIT · 300° SIDE PROFILE (L)',
+        image: fronxSideRedImg,
+        imageAlt: 'Maruti Suzuki FRONX 1.0L Turbo left side profile view',
+        isRecolorable: true,
+      },
+    ],
     desc: 'Compact aerodynamic coupe-crossover powered by a direct-injection 1.0L Boosterjet turbo engine with paddle-shift 6-speed automatic.',
     metrics: [
       { val: '998 CC', lbl: 'K10C Boosterjet' },

@@ -9,6 +9,7 @@ import {
   generateBookingRef,
   type ModelKey,
   type SavedBuildRecord,
+  type ViewMode,
 } from '@/lib/catalog';
 import { ShowcaseHeader } from '@/components/ShowcaseHeader';
 import { HeroShowcase } from '@/components/HeroShowcase';
@@ -58,6 +59,7 @@ export function CustomSpecApp() {
   const [activeModelKey, setActiveModelKey] = useState<ModelKey>('jimny');
   const [activeTrimId, setActiveTrimId] = useState<string>(MODELS.jimny.defaultTrim);
   const [activeColor, setActiveColor] = useState<string>(MODELS.jimny.defaultColor);
+  const [viewMode, setViewMode] = useState<ViewMode>('hero');
   const [selectedAddons, setSelectedAddons] = useState<Set<string>>(
     () => new Set(['wheel-pack', 'skid-plate'])
   );
@@ -128,6 +130,24 @@ export function CustomSpecApp() {
     setActiveColor(MODELS[key].defaultColor);
     setLatestReservation(null);
   }, []);
+
+  const handleSelectColor = useCallback(
+    (colorName: string) => {
+      setActiveColor(colorName);
+      // Automatically reveal Side View when choosing a non-native finish on a
+      // model whose 3/4 hero plate isn't crimson-chroma recolorable, so the user
+      // immediately sees the actual paint color reflected on the body panels.
+      const model = MODELS[activeModelKey];
+      if (
+        viewMode === 'hero' &&
+        !model.heroIsRecolorable &&
+        colorName !== model.heroNativeColor
+      ) {
+        setViewMode('side');
+      }
+    },
+    [activeModelKey, viewMode]
+  );
 
   const handleToggleAddon = useCallback((addonId: string) => {
     setSelectedAddons((prev) => {
@@ -287,8 +307,10 @@ export function CustomSpecApp() {
             model={activeModel}
             activeTrim={activeTrim}
             activeColor={activeColor}
+            viewMode={viewMode}
             onSelectTrim={setActiveTrimId}
-            onSelectColor={setActiveColor}
+            onSelectColor={handleSelectColor}
+            onChangeViewMode={setViewMode}
           />
 
           <SpecBlocksSection model={activeModel} />
